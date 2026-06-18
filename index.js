@@ -1,34 +1,7 @@
-// // class Promise{
-// //     constructor(msg){
-// //   this.msg= msg
-// //     }
 
-// //       then(callback) {
-// //         if (this.msg) {
-// //             callback("hellooo");
-// //         }
-// //         return this;
-// //     }
-
-    
-
-// //     catch(callback) {
-// //         if (!this.msg) {
-// //        callback("Something went wrong");
-// //         }
-// //         return this;
-// //     }
-// // }
-// // const p = new Promise("ggg")
-// // p.then((data)=>{
-// //     console.log(data)
-// // }).then((data)=>{
-// //     console.log(data)
-// // })
-// // p.catch((err)=>{
-// //     console.log(err)
-// // 
 const fs = require("fs");
+
+//promisified of fsReadFile()
 function fsReadFilePromisified(filename, encoding){
   const p = new Promise((resolve, reject )=>{
   fs.readFile(filename, encoding, (err, data)=>{
@@ -50,7 +23,7 @@ fsReadFilePromise("a1.txt", "utf-8").then((data)=>{
   console.log("Error while reading the file")
 })
 
-
+//promisified of SetTimeout()
 function setTimeoutPromisified(ms){
   const p = new Promise((resolve, reject )=>{
     if(ms<0){
@@ -66,12 +39,12 @@ function setTimeoutPromisified(ms){
 return p
 }
 setTimeoutPromise(1000).then((data)=>{
-  console.log("1 second has passed")
+  console.log("Hello")
 }).catch((err=>{
   console.log(err)
 }))
 
-
+// promisified of fetch()
 function fetchPromisified(url) {
   const p = new Promise((resolve, reject) => {
     fetch(url)
@@ -95,7 +68,7 @@ fetchPromisified("https://jsonplaceholder.typicode.com/todos/1")
     console.log(err);
   });
 
-
+//fetch Using Async await
   async function fetchAsyncAwait(url) {
   try {
     const response = await fetch(url);
